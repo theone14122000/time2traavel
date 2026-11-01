@@ -1046,7 +1046,7 @@
 
   /* ---- Gradient accent word (one per heading) ---- */
   .hg-word {
-    animation: hg-shift 9s ease-in-out infinite alternate;
+    animation: hg-shift 7s ease-in-out infinite alternate;
     color: var(--hg-fallback, var(--tt-ink));
     background-image: var(--hg, linear-gradient(110deg, var(--tt-ink), var(--tt-indigo), var(--tt-pen-blue)));
     background-size: 300% 100%;
@@ -1067,7 +1067,44 @@
     from { background-position: 0% 50%; }
     to { background-position: 100% 50%; }
   }
+  /* ---- Colour-flow for EVERY heading ------------------------------------------------
+     Headings that carry a highlighted word (.hg-word) keep that one-word accent. Every
+     other h1–h3 on the public site (page titles, card titles, CMS-written headings, legal
+     pages, footer…) gets a flowing gradient across the whole line.
+     • currentColor is the first/last stop, so the base text colour is preserved and the
+       gradient stays readable on ivory AND on navy/photo backgrounds without any
+       per-section rules (only -webkit-text-fill-color is made transparent).
+     • The tile is sized in em and repeats, so a short heading on a wide block still shows
+       the colours travelling through it.
+     Opt out with class="no-gradient". */
+  :is(#main-content, footer) :is(h1, h2, h3):not(:has(.hg-word)):not(.sr-only):not(.no-gradient) {
+    background-image: linear-gradient(
+      100deg,
+      currentColor 0%,
+      #2f9aa6 18%,
+      #b98d4a 40%,
+      #4a86b8 62%,
+      #3f9a7a 82%,
+      currentColor 100%
+    );
+    background-size: 22em 100%;
+    background-repeat: repeat-x;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: hg-flow 9s linear infinite;
+  }
+  @keyframes hg-flow {
+    from { background-position-x: 0; }
+    to { background-position-x: 22em; }
+  }
+
   @media (forced-colors: active), print {
+    :is(#main-content, footer) :is(h1, h2, h3):not(:has(.hg-word)) {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+      animation: none;
+    }
     .hg-word {
       background: none;
       -webkit-text-fill-color: currentColor;
@@ -1173,6 +1210,10 @@
   /* The heading colour cycle is a slow colour fade (no movement), so it stays on. */
   .hg-word {
     animation-duration: 14s !important;
+    animation-iteration-count: infinite !important;
+  }
+  :is(#main-content, footer) :is(h1, h2, h3):not(:has(.hg-word)):not(.sr-only):not(.no-gradient) {
+    animation-duration: 16s !important;
     animation-iteration-count: infinite !important;
   }
 }
