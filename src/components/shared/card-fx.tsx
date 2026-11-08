@@ -53,6 +53,8 @@ export function CardFx() {
       card.style.setProperty("--ry", `${(px * maxTilt).toFixed(2)}deg`);
       card.style.setProperty("--rx", `${(-py * maxTilt).toFixed(2)}deg`);
       card.style.setProperty("--px", px.toFixed(3));
+      card.style.setProperty("--mx", `${((px + 1) * 50).toFixed(1)}%`);
+      card.style.setProperty("--my", `${((py + 1) * 50).toFixed(1)}%`);
       card.style.setProperty("--py", py.toFixed(3));
     };
 

@@ -6,6 +6,7 @@ import { TripPlannerProvider } from "@/components/forms/trip-planner-context";
 import { RouteWipe } from "@/components/shared/motion";
 import { BackToTop } from "@/components/ui/back-to-top";
 import { CardFx } from "@/components/shared/card-fx";
+import { MotionLayer } from "@/components/shared/motion-layer";
 import { getSiteSettings } from "@/lib/data/site";
 import { getPublishedDestinations } from "@/lib/data/destinations";
 import { buildOrganizationJsonLd, JsonLd } from "@/lib/seo";
@@ -55,6 +56,7 @@ export default async function PublicLayout({
       <MobileActionBar phone={settings.phone} />
       <BackToTop />
       <CardFx />
+      <MotionLayer />
       <JsonLd data={jsonLd} />
     </TripPlannerProvider>
   );

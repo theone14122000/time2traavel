@@ -849,6 +849,36 @@
       transition: translate 260ms var(--tt-ease), transform 700ms var(--tt-ease), scale 700ms var(--tt-ease);
     }
   }
+  /* Cursor spotlight + travelling gradient edge (pointer set in CardFx via --mx / --my) */
+  @media (hover: hover) and (pointer: fine) {
+    .card-shine::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 14;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.2), rgb(199 165 106 / 0.12) 38%, transparent 68%);
+      transition: opacity 300ms ease;
+    }
+    .card-shine:hover::before {
+      opacity: 1;
+    }
+    .card-shine:hover {
+      box-shadow:
+        0 0 0 1px rgb(199 165 106 / 0.55),
+        0 18px 40px -16px rgb(16 29 44 / 0.45),
+        0 0 36px -14px rgb(47 154 166 / 0.55);
+    }
+  }
+  /* Card titles keep their gradient flow and brighten on hover */
+  .card-shine :is(h3, h4) {
+    transition: letter-spacing 300ms var(--tt-ease);
+  }
+  .card-shine:hover :is(h3, h4) {
+    letter-spacing: 0.005em;
+  }
+
   /* Cards rise and settle as they scroll into view (Chrome/Edge/Safari 26+; elsewhere they simply appear) */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
@@ -1077,7 +1107,7 @@
      • The tile is sized in em and repeats, so a short heading on a wide block still shows
        the colours travelling through it.
      Opt out with class="no-gradient". */
-  :is(#main-content, footer) :is(h1, h2, h3):not(:has(.hg-word)):not(.sr-only):not(.no-gradient) {
+  :is(#main-content, footer) :is(h1, h2, h3, h4):not(:has(.hg-word)):not(.sr-only):not(.no-gradient) {
     background-image: linear-gradient(
       100deg,
       currentColor 0%,
@@ -1100,7 +1130,7 @@
   }
 
   @media (forced-colors: active), print {
-    :is(#main-content, footer) :is(h1, h2, h3):not(:has(.hg-word)) {
+    :is(#main-content, footer) :is(h1, h2, h3, h4):not(:has(.hg-word)) {
       background: none;
       -webkit-text-fill-color: currentColor;
       animation: none;
@@ -1212,7 +1242,7 @@
     animation-duration: 14s !important;
     animation-iteration-count: infinite !important;
   }
-  :is(#main-content, footer) :is(h1, h2, h3):not(:has(.hg-word)):not(.sr-only):not(.no-gradient) {
+  :is(#main-content, footer) :is(h1, h2, h3, h4):not(:has(.hg-word)):not(.sr-only):not(.no-gradient) {
     animation-duration: 16s !important;
     animation-iteration-count: infinite !important;
   }

@@ -102,9 +102,16 @@ export function StaggerItem({
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y },
-        show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
+        hidden: { opacity: 0, y, scale: 0.95 },
+        show: {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          transition: { type: "spring", stiffness: 170, damping: 20, mass: 0.9 },
+        },
       }}
+      whileHover={{ y: -4, transition: { type: "spring", stiffness: 320, damping: 22 } }}
+      whileTap={{ scale: 0.985 }}
     >
       {children}
     </motion.div>
