@@ -10,6 +10,7 @@ import { BrutalImage } from "@/components/ui/brutal-image";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { getPublishedServices, type ServiceCard } from "@/lib/data/services";
 import { cn } from "@/lib/utils";
+import { OFFERINGS } from "@/lib/offerings";
 import { buildMetadata } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
@@ -78,6 +79,8 @@ function ServiceCardTile({ service }: { service: ServiceCard }) {
 
 export default async function ServicesPage() {
   const services = await getPublishedServices();
+  const cmsSlugs = new Set(services.map((service) => service.slug));
+  const coreOfferings = OFFERINGS.filter((offering) => !cmsSlugs.has(offering.slug));
 
   return (
     <>
@@ -114,7 +117,29 @@ export default async function ServicesPage() {
           Published services
         </h2>
 
-        {services.length === 0 ? (
+        {coreOfferings.length > 0 ? (
+          <div className="mb-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {coreOfferings.map(({ slug, title, tagline, Icon }) => (
+              <Link
+                key={slug}
+                href={`/services/${slug}`}
+                className="card-shine group flex h-full flex-col gap-4 rounded-2xl border border-line bg-paper p-6 shadow-hard-sm"
+              >
+                <span className="grid size-14 place-items-center rounded-2xl bg-forest text-white transition-colors duration-300 group-hover:bg-gold group-hover:text-ink">
+                  <Icon aria-hidden="true" className="size-7" />
+                </span>
+                <h2 className="font-display text-2xl leading-tight text-ink">{title}</h2>
+                <p className="text-[0.9375rem] leading-relaxed text-ink-soft">{tagline}</p>
+                <span className="label-brutal mt-auto inline-flex items-center gap-1.5 text-forest">
+                  Learn more
+                  <ArrowRight aria-hidden="true" className="size-3.5 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        ) : null}
+
+        {services.length === 0 ? coreOfferings.length > 0 ? null : (
           <EmptyState
             eyebrow="Services"
             title="Services coming soon"

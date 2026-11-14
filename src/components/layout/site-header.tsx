@@ -15,6 +15,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { Logo } from "@/components/brand/logo";
+import { ServicesMenu } from "@/components/layout/services-menu";
+import { OFFERINGS } from "@/lib/offerings";
 import { useTripPlanner } from "@/components/forms/trip-planner-context";
 import type { SiteSettingsShape } from "@/lib/data/site";
 
@@ -183,6 +185,10 @@ export function SiteHeader({ settings, destinations = [] }: SiteHeaderProps) {
               const active = isActive(link.href);
               const isDestinations = link.href === "/destinations";
 
+              if (link.href === "/services") {
+                return <ServicesMenu key={link.href} active={active} className={navLinkClass(active)} />;
+              }
+
               if (!isDestinations) {
                 return (
                   <Link
@@ -341,6 +347,22 @@ export function SiteHeader({ settings, destinations = [] }: SiteHeaderProps) {
                             <span>{link.label}</span>
                             <span aria-hidden="true">→</span>
                           </Link>
+                          {link.href === "/services" ? (
+                            <ul className="mt-2 grid gap-1.5 pl-4">
+                              {OFFERINGS.map(({ slug, title, Icon }) => (
+                                <li key={slug}>
+                                  <Link
+                                    href={`/services/${slug}`}
+                                    onClick={() => setMenuOpen(false)}
+                                    className="tap-44 flex items-center gap-3 rounded-xl border border-line/70 bg-cream px-4 py-3 text-base font-medium text-ink transition-colors hover:bg-sand"
+                                  >
+                                    <Icon aria-hidden="true" className="size-4 text-forest" />
+                                    {title}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : null}
                         </motion.div>
                       );
                     })}

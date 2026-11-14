@@ -25,12 +25,23 @@ import { getPackagesBySlugs, type PackageCard as PackageCardData } from "@/lib/d
 import { PackageGrid } from "@/components/packages/package-grid";
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from "@/lib/seo";
 import { GradientWord } from "@/components/ui/gradient-word";
+import { OfferingView } from "@/components/services/offering-view";
+import { getOffering } from "@/lib/offerings";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
+  const offering = getOffering(slug);
+
+  if (!service && offering) {
+    return buildMetadata({
+      title: offering.title,
+      description: offering.description,
+      path: `/services/${offering.slug}`,
+    });
+  }
 
   if (!service) {
     return buildMetadata({
@@ -53,7 +64,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServiceDetailPage({ params }: Props) {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
-  if (!service) notFound();
+  if (!service) {
+    // Core services (railway, cabs, flights, equipment, tracking) are built in; a CMS service with the same slug takes precedence.
+    const offering = getOffering(slug);
+    if (offering) return <OfferingView offering={offering} />;
+    notFound();
+  }
 
   const processSteps = parseProcessSteps(service.processSteps);
   const faqs = parseServiceFaqs(service.faqs);
