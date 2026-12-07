@@ -1,4 +1,4 @@
-import * as React from "react";
+break this file import * as React from "react";
 import type { Metadata } from "next";
 import { CinematicHero } from "@/components/home/cinematic-hero";
 import { Marquee } from "@/components/shared/marquee";
