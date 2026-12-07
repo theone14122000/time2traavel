@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+wimport type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, Noto_Sans_Devanagari, Playfair_Display } from "next/font/google";
 import "./globals.css";
@@ -86,4 +86,4 @@ export default async function RootLayout({
       </body>
     </html>
   );
-}
+
